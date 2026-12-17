@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>役所のお得ごと｜yuchara資料室</title>
+<meta name="description" content="役所の「知らないと損」な手続きをまとめました">
+<meta name="theme-color" content="#0f6a7a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="絵/icon-192.png">
+<style>
+/* yuchara資料室：どのページでも使う見た目 */
+*{box-sizing:border-box}
+html{font-size:20px}
+html.big{font-size:25px}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+     line-height:1.7;color:#111;background:#fff;padding-bottom:84px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 60px}
+header{background:var(--main);color:#fff;padding:18px 16px 22px;text-align:center}
+header .home{display:inline-block;color:#fff;font-size:.85rem;font-weight:bold;text-decoration:none;
+             border:2px solid #fff;border-radius:10px;padding:4px 12px;margin-bottom:10px}
+header h1{margin:0;font-size:1.5rem;letter-spacing:.05em}
+header p{margin:6px 0 0;font-size:.9rem}
+.size{display:flex;justify-content:flex-end;margin-top:14px}
+.size button{font-size:.9rem;font-weight:bold;padding:8px 14px;border:3px solid var(--main);
+             border-radius:12px;background:#fff;color:var(--main)}
+.guide{display:flex;gap:12px;align-items:center;background:var(--soft);border:2px solid var(--tagc);
+       border-radius:16px;padding:14px;margin:14px 0}
+.guide img{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:#fff}
+h2{font-size:1.2rem;margin:30px 0 12px;padding-left:12px;border-left:8px solid var(--main)}
+.search{display:flex;gap:8px}
+.search input{flex:1;font-size:1.1rem;padding:12px;border:3px solid var(--main);border-radius:12px;min-width:0}
+.search button{font-size:1rem;padding:0 16px;border:0;border-radius:12px;background:var(--main);color:#fff;font-weight:bold}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.chip{font-size:1rem;font-weight:bold;padding:14px 6px;border:3px solid var(--main);border-radius:14px;
+      background:#fff;color:var(--main);cursor:pointer}
+.chip.on{background:var(--main);color:#fff}
+.chip.starchip{border-color:#d89a00;color:#8a6100}
+.chip.starchip.on{background:#d89a00;color:#fff}
+.count{font-size:1rem;font-weight:bold;margin:16px 0 0;padding:10px;background:var(--soft);border-radius:12px;text-align:center}
+.card{border:2px solid #cfcfcf;border-radius:16px;padding:16px;margin:14px 0;background:#fff}
+.card.special{background:var(--soft);border-color:var(--tagc)}
+.tag{display:inline-block;font-size:.8rem;background:var(--tagc);border-radius:8px;padding:2px 10px}
+.from{display:inline-block;font-size:.8rem;color:#fff;border-radius:8px;padding:2px 10px;margin-right:6px;text-decoration:none}
+.seen{display:inline-block;font-size:.8rem;font-weight:bold;color:#1b6e2a;background:#dff3e2;border-radius:8px;padding:2px 10px;margin-left:6px}
+.card h3{font-size:1.1rem;margin:8px 0 4px}
+.num{font-size:.8rem;color:#333}
+.btn{display:block;text-align:center;text-decoration:none;font-size:1rem;font-weight:bold;
+     padding:14px 8px;border-radius:12px;margin-top:10px}
+.btn.v{background:#c4302b;color:#fff}
+.btn.s{background:#fff;color:var(--main);border:3px solid var(--main)}
+.btn.p{background:var(--main);color:#fff}
+.btn.off{background:#eee;color:#333;border:3px dashed #999}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tool{flex:1;font-size:.85rem;font-weight:bold;padding:10px 4px;border:2px solid #bbb;border-radius:10px;background:#fff;color:#333}
+.tool.star.on{border-color:#d89a00;background:#fff6d6;color:#8a6100}
+.date{font-size:.8rem;color:#333;margin-top:8px}
+.more{display:block;width:100%;font-size:1rem;font-weight:bold;padding:14px;border:3px solid var(--main);
+      border-radius:12px;background:#fff;color:var(--main);margin-top:6px}
+.empty{font-size:1rem;padding:16px;text-align:center;background:#f6f6f6;border-radius:12px}
+.top{display:block;text-align:center;font-size:1rem;font-weight:bold;color:var(--main);margin-top:24px}
+footer{font-size:.8rem;color:#333;border-top:2px solid #cfcfcf;margin-top:30px;padding-top:14px}
+/* いつも画面の下に出ているボタン */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:10px;justify-content:center;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+      border-top:2px solid #cfcfcf;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.dock a{flex:1;max-width:270px;text-align:center;text-decoration:none;font-size:1rem;font-weight:bold;padding:12px 6px;border-radius:12px}
+.dock .home2{background:var(--main);color:#fff}
+.dock .up{background:#fff;color:var(--main);border:3px solid var(--main)}
+</style>
+<style>:root{--main:#0f6a7a;--soft:#ecf8fa;--tagc:#c9eef4}</style>
+</head>
+<body>
+<header id="top">
+  <a class="home" href="index.html">← 資料室の入口</a>
+  <h1>役所のお得ごと</h1>
+  <p>役所の「知らないと損」な手続きをまとめました</p>
+</header>
+<div class="wrap">
+  <div class="size"><button id="size" onclick="toggleSize()">文字を大きくする</button></div>
+  <div id="guide"></div>
+
+  <h2>さがす</h2>
+  <div class="search">
+    <input id="q" type="search" placeholder="ことばでさがす" aria-label="ことばでさがす">
+    <button onclick="go()">さがす</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+
+  <div id="sections"></div>
+
+  <a class="top" href="kotoba.html">📖 むずかしい言葉の辞典</a>
+  <a class="top" href="一覧表.html">🖨 紙の一覧表（QRコードつき）</a>
+
+  <footer id="foot"></footer>
+</div>
+<nav class="dock" aria-label="いつもの移動ボタン">
+  <a class="home2" href="index.html">← 資料室の入口</a>
+  <a class="up" href="#top">▲ いちばん上</a>
+</nav>
+
+<script>
+// yuchara資料室：どのページでも使う道具
+// ・★あとで見る／✓見た印（このスマホの中にだけ記録。外には送らない）
+// ・読み上げ（スマホの中の声だけを使う）
+// ・文字を大きくする
+"use strict";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---- 記録（localStorage） ----
+const Mark = {
+  get(name) { try { return JSON.parse(localStorage.getItem(name) || "[]"); } catch (e) { return []; } },
+  has(name, key) { return this.get(name).includes(key); },
+  toggle(name, key) {
+    const a = this.get(name), i = a.indexOf(key);
+    if (i >= 0) a.splice(i, 1); else a.push(key);
+    try { localStorage.setItem(name, JSON.stringify(a)); } catch (e) {}
+    return i < 0;
+  },
+  add(name, key) { if (!this.has(name, key)) this.toggle(name, key); },
+};
+
+// ---- ボタンとカード ----
+function btnHtml(b, key) {
+  if (b.file) return `<a class="btn ${b.cls}" href="${encodeURI(b.url)}" target="_blank" rel="noopener">${esc(b.text)}</a>`;
+  if (!b.url) return `<span class="btn off">${esc(b.text)}<br>（${esc(b.wait)}）</span>`;
+  return `<a class="btn ${b.cls}" href="${esc(b.url)}" target="_blank" rel="noopener" data-seen="${esc(key)}">${esc(b.text)}</a>`;
+}
+function cardHtml(o, opt = {}) {
+  const star = Mark.has("star", o.key), seen = Mark.has("seen", o.key);
+  const from = opt.from ? `<a class="from" href="${esc(o.f)}" style="background:${esc(o.col)}">${esc(o.pn)}</a>` : "";
+  return `<div class="card${opt.special ? " special" : ""}" data-key="${esc(o.key)}">
+    ${from}<span class="tag">${esc(o.c)}</span>${seen ? `<span class="seen">✓ 見た</span>` : ""}
+    ${o.n ? `<div class="num">${esc(o.n)}</div>` : ""}<h3>${esc(o.t)}</h3>
+    ${o.btns.map((b) => btnHtml(b, o.key)).join("")}
+    ${o.d ? `<div class="date">${esc(o.d)}</div>` : ""}
+    <div class="tools">
+      <button class="tool star${star ? " on" : ""}" data-star="${esc(o.key)}">${star ? "★ あとで見る" : "☆ あとで見る"}</button>
+      <button class="tool" data-say="${esc(o.key)}">🔊 読み上げ</button>
+    </div></div>`;
+}
+
+// カードの中のボタンを押したとき（ページごとに1回つなぐ）
+function wireCards(root, findItem, redraw) {
+  root.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-seen]");
+    if (a) { Mark.add("seen", a.dataset.seen); setTimeout(redraw, 300); return; }
+    const s = e.target.closest("[data-star]");
+    if (s) { Mark.toggle("star", s.dataset.star); redraw(); return; }
+    const v = e.target.closest("[data-say]");
+    if (v) { const o = findItem(v.dataset.say); if (o) say(sayText(o)); }
+  });
+}
+
+// ---- 読み上げ ----
+function sayText(o) {
+  const vids = o.btns.filter((b) => !b.file);
+  const ok = vids.some((b) => b.url);
+  return `${o.n ? o.n + "、" : ""}${o.t}。分類は、${o.c}です。` +
+    (ok ? "このカードの、赤いボタンを押すと、動画が見られます。" : `動画は、${(vids[0] || {}).wait || "もうすぐ"}です。`) +
+    (o.btns.some((b) => b.file) ? "印刷できる資料もあります。" : "");
+}
+function say(text) {
+  if (!("speechSynthesis" in window)) { alert("この機械では、読み上げが使えません。"); return; }
+  const speak = () => {
+    // 外に送らないように、機械の中にある日本語の声だけを使う
+    const v = speechSynthesis.getVoices().filter((x) => /^ja/i.test(x.lang) && x.localService);
+    if (!v.length) { alert("この機械には、読み上げ用の日本語の声が入っていません。"); return; }
+    // やさしい女性の声を先に選ぶ（低い男性の声は後回し）
+    const LIKE = ["Haruka", "Sayaka", "Ayumi", "Kyoko", "O-Ren", "Nanami"];
+    const rank = (x) => { const i = LIKE.findIndex((n) => x.name.includes(n)); return i < 0 ? (/Ichiro|Otoya|Hattori/.test(x.name) ? 99 : 50) : i; };
+    v.sort((a, b) => rank(a) - rank(b));
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = v[0]; u.lang = "ja-JP"; u.rate = 0.95; u.pitch = 1.15;
+    speechSynthesis.speak(u);
+  };
+  if (speechSynthesis.getVoices().length) speak();
+  else speechSynthesis.addEventListener("voiceschanged", speak, { once: true });
+}
+
+// ---- 文字の大きさ ----
+function toggleSize() {
+  const big = document.documentElement.classList.toggle("big");
+  const b = document.getElementById("size");
+  if (b) b.textContent = big ? "文字をもとにもどす" : "文字を大きくする";
+  try { localStorage.setItem("big", big ? "1" : ""); } catch (e) {}
+}
+try { if (localStorage.getItem("big")) document.addEventListener("DOMContentLoaded", toggleSize); } catch (e) {}
+</script>
+<script>
+const D = {"file":"yakusho.html","name":"役所のお得ごと","color":"#0f6a7a","soft":"#ecf8fa","tagc":"#c9eef4","sub":"役所の「知らないと損」な手続きをまとめました","guide":{"img":"絵/mizuno.jpg","alt":"水野さん","text":"水野です。役所の手続きは、知っているだけで得することがたくさんありますよ。"},"cats":["届け出・手続き","税金","年金","医療・介護","子育て","仕事・くらし"],"sections":[{"h":"役所のお得ごと・手続き教室（全38回）","special":true,"items":[{"n":"第1回","t":"引っ越し","c":"届け出・手続き","k":"引っ越ししたら14日以内！｜yucharaの役所のお得ごと 第1回 #Shorts","btns":[{"id":"yakusho01","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/-mT7h0I1cFo","pub":"2026-12-04"},{"id":"kyoshitsu01","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=JULE03qpZTo","pub":"2026-12-04"}],"key":"yakusho01"},{"n":"第2回","t":"赤ちゃんが生まれたら","c":"子育て","k":"赤ちゃんが生まれたらもらえるお金｜yucharaの役所のお得ごと 第2回 #Shorts","btns":[{"id":"yakusho02","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/NCZrpDDUI0E","pub":"2026-12-04"},{"id":"kyoshitsu02","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=gVSqsmtCmmE","pub":"2026-12-04"}],"key":"yakusho02"},{"n":"第3回","t":"国民年金の免除と猶予","c":"年金","k":"国民年金が払えないときは｜yucharaの役所のお得ごと 第3回 #Shorts","btns":[{"id":"yakusho03","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/r7-dQN-VJjY","pub":"2026-12-04"},{"id":"kyoshitsu03","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=cB7WzHNb-Y4","pub":"2026-12-04"}],"key":"yakusho03"},{"n":"第4回","t":"医療費が高くなったとき","c":"医療・介護","k":"医療費が高くなったら｜yucharaの役所のお得ごと 第4回 #Shorts","btns":[{"id":"yakusho04","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/u3qoyp3T6P4","pub":"2026-12-04"},{"id":"kyoshitsu04","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=ogjoZPDywBw","pub":"2026-12-04"}],"key":"yakusho04"},{"n":"第5回","t":"会社を辞めたとき","c":"仕事・くらし","k":"会社を辞めたら14日以内｜yucharaの役所のお得ごと 第5回 #Shorts","btns":[{"id":"yakusho05","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/XrQFYINhjRw","pub":"2026-12-04"},{"id":"kyoshitsu05","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=PBeF9jmte8w","pub":"2026-12-04"}],"key":"yakusho05"},{"n":"第6回","t":"ふるさと納税","c":"税金","k":"ふるさと納税 申告しないとダメ？｜yucharaの役所のお得ごと 第6回 #Shorts","btns":[{"id":"yakusho06","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/k6QE-3TLDdg","pub":"2026-12-05"},{"id":"kyoshitsu06","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=Rbg_yd_IpMc","pub":"2026-12-05"}],"key":"yakusho06"},{"n":"第7回","t":"医療費控除の申告","c":"医療・介護","k":"医療費控除で税金が戻る｜yucharaの役所のお得ごと 第7回 #Shorts","btns":[{"id":"yakusho07","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/UoPkFK_AH7g","pub":"2026-12-05"},{"id":"kyoshitsu07","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=WjAWMcYuXEs","pub":"2026-12-05"}],"key":"yakusho07"},{"n":"第8回","t":"マイナカードの更新","c":"届け出・手続き","k":"マイナカード 期限切れに注意｜yucharaの役所のお得ごと 第8回 #Shorts","btns":[{"id":"yakusho08","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/bGZnoeiWo70","pub":"2026-12-05"},{"id":"kyoshitsu08","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=lLiK6vQcrCA","pub":"2026-12-05"}],"key":"yakusho08"},{"n":"第9回","t":"コンビニで証明書を取る","c":"届け出・手続き","k":"住民票はコンビニで取れる｜yucharaの役所のお得ごと 第9回 #Shorts","btns":[{"id":"yakusho09","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/SITXsVD9mPk","pub":"2026-12-05"},{"id":"kyoshitsu09","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=2bE5c2krGxU","pub":"2026-12-05"}],"key":"yakusho09"},{"n":"第10回","t":"介護保険の使いはじめ","c":"医療・介護","k":"親の介護 まず何する？｜yucharaの役所のお得ごと 第10回 #Shorts","btns":[{"id":"yakusho10","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/N6SbXNWr_qM","pub":"2026-12-05"},{"id":"kyoshitsu10","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=flXYG-6ihZg","pub":"2026-12-05"}],"key":"yakusho10"},{"n":"第11回","t":"年末調整のきほん","c":"税金","k":"年末調整 損しないコツ｜yucharaの役所のお得ごと 第11回 #Shorts","btns":[{"id":"yakusho11","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/drdNH4G8AbU","pub":"2026-12-06"},{"id":"kyoshitsu11","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=1erf1Gw5KeI","pub":"2026-12-06"}],"key":"yakusho11"},{"n":"第12回","t":"児童手当の申請","c":"子育て","k":"児童手当 もらいもれ注意｜yucharaの役所のお得ごと 第12回 #Shorts","btns":[{"id":"yakusho12","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/UX33amVnmts","pub":"2026-12-06"},{"id":"kyoshitsu12","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=wlNtIQx523Q","pub":"2026-12-06"}],"key":"yakusho12"},{"n":"第13回","t":"失業保険のもらい方","c":"仕事・くらし","k":"失業保険 3つのきほん｜yucharaの役所のお得ごと 第13回 #Shorts","btns":[{"id":"yakusho13","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/FvUGvmPd4MU","pub":"2026-12-06"},{"id":"kyoshitsu13","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=kPBNwISuGfQ","pub":"2026-12-06"}],"key":"yakusho13"},{"n":"第14回","t":"住民税のしくみと払い方","c":"税金","k":"住民税 辞めたら注意｜yucharaの役所のお得ごと 第14回 #Shorts","btns":[{"id":"yakusho14","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/BA92MkG9rLs","pub":"2026-12-06"},{"id":"kyoshitsu14","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=ED3a9bw7GK4","pub":"2026-12-07"}],"key":"yakusho14"},{"n":"第18回","t":"傷病手当金のもらい方","c":"仕事・くらし","k":"病気で休んだら 傷病手当金｜yucharaの役所のお得ごと 第18回 #Shorts","btns":[{"id":"yakusho18","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/C8yHqFb7wAc","pub":"2026-12-09"},{"id":"kyoshitsu18","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=7zx4g2iImGk","pub":"2026-12-09"}],"key":"yakusho18"},{"n":"第19回","t":"産休・育休のお金","c":"子育て","k":"産休・育休 もらえるお金｜yucharaの役所のお得ごと 第19回 #Shorts","btns":[{"id":"yakusho19","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/g4NneWJs85w","pub":"2026-12-09"},{"id":"kyoshitsu19","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=O04eLpXSb0Q","pub":"2026-12-09"}],"key":"yakusho19"},{"n":"第20回","t":"再就職手当のもらい方","c":"仕事・くらし","k":"再就職手当 早いほどお得｜yucharaの役所のお得ごと 第20回 #Shorts","btns":[{"id":"yakusho20","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/nRKVr1MWHD4","pub":"2026-12-09"},{"id":"kyoshitsu20","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=4MUpR_QmAWI","pub":"2026-12-09"}],"key":"yakusho20"},{"n":"第21回","t":"教育訓練給付金の使い方","c":"仕事・くらし","k":"資格の勉強代が戻る 教育訓練給付金｜yucharaの役所のお得ごと 第21回 #Shorts","btns":[{"id":"yakusho21","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/bxT46z1dr-s","pub":"2026-12-09"},{"id":"kyoshitsu21","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=lqAIdp9PxoU","pub":"2026-12-09"}],"key":"yakusho21"},{"n":"第22回","t":"住居確保給付金のもらい方","c":"仕事・くらし","k":"家賃が払えないときの給付金｜yucharaの役所のお得ごと 第22回 #Shorts","btns":[{"id":"yakusho22","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/paN1K8sdhsM","pub":"2026-12-09"},{"id":"kyoshitsu22","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=Y4kP4a0DVH8","pub":"2026-12-09"}],"key":"yakusho22"},{"n":"第23回","t":"iDeCoの改正と掛金の変え方","c":"年金","k":"iDeCoが12月から パワーアップ｜yucharaの役所のお得ごと 第23回 #Shorts","btns":[{"id":"yakusho23","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/xXCRl0rhnjM","pub":"2026-12-10"},{"id":"kyoshitsu23","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=ZIt9rY4HJZE","pub":"2026-12-10"}],"key":"yakusho23"},{"n":"第24回","t":"高校無償化の申請","c":"子育て","k":"高校の授業料 支援がひろがった｜yucharaの役所のお得ごと 第24回 #Shorts","btns":[{"id":"yakusho24","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/z44G831azwk","pub":"2026-12-10"},{"id":"kyoshitsu24","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=gQbMqm1Jhn4","pub":"2026-12-10"}],"key":"yakusho24"},{"n":"第25回","t":"130万円の壁の新しい判定","c":"仕事・くらし","k":"130万円の壁 判定が変わった｜yucharaの役所のお得ごと 第25回 #Shorts","btns":[{"id":"yakusho25","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/rTQXi_FgN1w","pub":"2026-12-11"},{"id":"kyoshitsu25","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=CQv8DqYQQBY","pub":"2026-12-11"}],"key":"yakusho25"},{"n":"第26回","t":"子ども・子育て支援金","c":"子育て","k":"給与明細の新しい欄 子育て支援金｜yucharaの役所のお得ごと 第26回 #Shorts","btns":[{"id":"yakusho26","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":"https://www.youtube.com/shorts/6XCr_10wEdE","pub":"2026-12-14T10:00:00.000Z"},{"id":"kyoshitsu26","cls":"s","text":"▶ くわしく見る（手続き教室）","url":"https://www.youtube.com/watch?v=xzcx7idwtYc","pub":"2026-12-15T03:00:00.000Z"}],"key":"yakusho26"},{"n":"第27回","t":"在職老齢年金の見直し","c":"年金","k":"働きながら年金 減りにくくなった｜yucharaの役所のお得ごと 第27回 #Shorts","btns":[{"id":"yakusho27","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月17日 公開"},{"id":"kyoshitsu27","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月17日 公開"}],"key":"yakusho27"},{"n":"第28回","t":"106万円の壁がなくなった","c":"仕事・くらし","k":"106万円の壁が なくなった｜役所のお得ごと 第28回 #Shorts","btns":[{"id":"yakusho28","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月19日 公開"},{"id":"kyoshitsu28","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月20日 公開"}],"key":"yakusho28"},{"n":"第29回","t":"こども誰でも通園制度の使い方","c":"子育て","k":"働いてなくても 保育園を使える｜役所のお得ごと 第29回 #Shorts","btns":[{"id":"yakusho29","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月22日 公開"},{"id":"kyoshitsu29","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月22日 公開"}],"key":"yakusho29"},{"n":"第30回","t":"年金生活者支援給付金","c":"年金","k":"年金の上乗せ もらいもれ注意｜役所のお得ごと 第30回 #Shorts","btns":[{"id":"yakusho30","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月24日 公開"},{"id":"kyoshitsu30","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月24日 公開"}],"key":"yakusho30"},{"n":"第31回","t":"振替加算","c":"年金","k":"妻の年金 届出もれで損してない？｜役所のお得ごと 第31回 #Shorts","btns":[{"id":"yakusho31","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月25日 公開"},{"id":"kyoshitsu31","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月25日 公開"}],"key":"yakusho31"},{"n":"第32回","t":"亡くなったときにもらえるお金","c":"医療・介護","k":"亡くなったときのお金 期限は2年｜役所のお得ごと 第32回 #Shorts","btns":[{"id":"yakusho32","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月26日 公開"},{"id":"kyoshitsu32","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月26日 公開"}],"key":"yakusho32"},{"n":"第33回","t":"高額介護合算療養費","c":"医療・介護","k":"医療と介護 合わせて高いと戻る｜役所のお得ごと 第33回 #Shorts","btns":[{"id":"yakusho33","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月27日 公開"},{"id":"kyoshitsu33","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月27日 公開"}],"key":"yakusho33"},{"n":"第34回","t":"町の補助金のさがし方","c":"仕事・くらし","k":"知らないと損 町の補助金｜役所のお得ごと 第34回 #Shorts","btns":[{"id":"yakusho34","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月28日 公開"},{"id":"kyoshitsu34","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月28日 公開"}],"key":"yakusho34"},{"n":"第35回","t":"スマホで確定申告","c":"税金","k":"確定申告はスマホで終わる｜役所のお得ごと 第35回 #Shorts","btns":[{"id":"yakusho35","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月29日 公開"},{"id":"kyoshitsu35","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月29日 公開"}],"key":"yakusho35"},{"n":"第36回","t":"ねんきんネットの使い方","c":"年金","k":"年金はスマホで見られる｜役所のお得ごと 第36回 #Shorts","btns":[{"id":"yakusho36","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"12月31日 公開"},{"id":"kyoshitsu36","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"12月31日 公開"}],"key":"yakusho36"},{"n":"第37回","t":"パスポートのスマホ申請","c":"届け出・手続き","k":"パスポートはスマホで申請｜役所のお得ごと 第37回 #Shorts","btns":[{"id":"yakusho37","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"1月2日 公開"},{"id":"kyoshitsu37","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"1月2日 公開"}],"key":"yakusho37"},{"n":"第38回","t":"付加年金","c":"年金","k":"月400円で年金が増える｜yucharaの役所のお得ごと 第38回 #Shorts","btns":[{"id":"yakusho38","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"近日公開"},{"id":"kyoshitsu38","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"近日公開"}],"key":"yakusho38"},{"n":"第39回","t":"国民年金の前納","c":"年金","k":"まとめ払いで年金が安くなる｜yucharaの役所のお得ごと 第39回 #Shorts","btns":[{"id":"yakusho39","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"近日公開"},{"id":"kyoshitsu39","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"近日公開"}],"key":"yakusho39"},{"n":"第40回","t":"健診とがん検診","c":"医療・介護","k":"健診とがん検診 安く受けられる｜yucharaの役所のお得ごと 第40回 #Shorts","btns":[{"id":"yakusho40","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"近日公開"},{"id":"kyoshitsu40","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"近日公開"}],"key":"yakusho40"},{"n":"第41回","t":"公金受取口座","c":"届け出・手続き","k":"給付金が早く届く 公金受取口座｜yucharaの役所のお得ごと 第41回 #Shorts","btns":[{"id":"yakusho41","cls":"v","text":"▶ 1分でわかる（役所のお得ごと）","url":null,"wait":"近日公開"},{"id":"kyoshitsu41","cls":"s","text":"▶ くわしく見る（手続き教室）","url":null,"wait":"近日公開"}],"key":"yakusho41"}]}],"made":"2026年12月17日"};
+const SHOW = 10;              // 長いシリーズは最初に10本だけ出して「のこり〇本を見る」
+let cat = "", word = "", open = {};
+const ITEMS = D.sections.flatMap(s => s.items);
+const guide = g => g ? `<div class="guide"><img src="${esc(g.img)}" alt="${esc(g.alt)}"><div>${g.text}</div></div>` : "";
+const hit = o => (!cat || (cat === "★" ? Mark.has("star", o.key) : o.c === cat))
+  && (!word || (o.t + o.c + o.k + (o.n || "")).includes(word));
+function draw(){
+  let all = 0;
+  const filtering = cat || word;
+  document.getElementById("sections").innerHTML = D.sections.map((s, i) => {
+    const list = s.items.filter(hit);
+    all += list.length;
+    if (filtering && !list.length) return "";
+    const shown = (filtering || open[i]) ? list : list.slice(0, SHOW);
+    const rest = list.length - shown.length;
+    return `<h2>${esc(s.h)}</h2>${guide(s.guide)}${shown.map(o => cardHtml(o, { special: s.special })).join("")}
+      ${rest > 0 ? `<button class="more" onclick="open[${i}]=1;draw()">▼ のこり${rest}本を見る</button>` : ""}`;
+  }).join("");
+  document.getElementById("count").textContent =
+    cat === "★" ? (all ? `★をつけた動画が ${all}本 あります` : "まだ★をつけた動画はありません。カードの「☆ あとで見る」を押してね")
+    : filtering ? (all ? `${all}本 見つかりました` : "見つかりませんでした。ほかのことばで、さがしてみてね")
+    : `ぜんぶで ${all}本 あります`;
+}
+document.getElementById("guide").innerHTML = guide(D.guide);
+document.getElementById("foot").innerHTML =
+  (D.note ? `・${esc(D.note)}<br>` : "") +
+  `・動画と資料は、作った時点の情報です。くわしくは、お住まいの市区町村の窓口などにご確認ください。<br>` +
+  `・「あとで見る」「見た」の印は、このスマホの中にだけ残ります。<br>・このページの更新日：${esc(D.made)}`;
+const chips = document.getElementById("chips");
+chips.innerHTML = D.cats.map(c => `<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("")
+  + `<button class="chip starchip" data-c="★">★ あとで見る</button>`
+  + `<button class="chip on" data-c="">ぜんぶ見る</button>`;
+if ((D.cats.length + 2) % 2) chips.lastElementChild.style.gridColumn = "1/-1";
+chips.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  chips.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); cat = b.dataset.c; word = ""; document.getElementById("q").value = ""; draw();
+});
+function go(){
+  word = document.getElementById("q").value.trim(); cat = "";
+  chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.c === ""));
+  draw();
+}
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+wireCards(document.getElementById("sections"), k => ITEMS.find(o => o.key === k), draw);
+// 入口の検索から来たとき（?q=言葉）
+const q0 = new URLSearchParams(location.search).get("q");
+if (q0) { document.getElementById("q").value = q0; go(); } else draw();
+</script>
+</body>
+</html>
