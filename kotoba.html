@@ -55,6 +55,7 @@ h2{font-size:1.2rem;margin:30px 0 12px;padding-left:12px;border-left:8px solid v
 .tool{flex:1;font-size:.85rem;font-weight:bold;padding:10px 4px;border:2px solid #bbb;border-radius:10px;background:#fff;color:#333}
 .tool.star.on{border-color:#d89a00;background:#fff6d6;color:#8a6100}
 .date{font-size:.8rem;color:#333;margin-top:8px}
+.desc{font-size:1rem;line-height:1.6;margin:4px 0 10px;color:#222}
 .more{display:block;width:100%;font-size:1rem;font-weight:bold;padding:14px;border:3px solid var(--main);
       border-radius:12px;background:#fff;color:var(--main);margin-top:6px}
 .empty{font-size:1rem;padding:16px;text-align:center;background:#f6f6f6;border-radius:12px}
@@ -137,7 +138,7 @@ function cardHtml(o, opt = {}) {
   const from = opt.from ? `<a class="from" href="${esc(o.f)}" style="background:${esc(o.col)}">${esc(o.pn)}</a>` : "";
   return `<div class="card${opt.special ? " special" : ""}" data-key="${esc(o.key)}">
     ${from}<span class="tag">${esc(o.c)}</span>${seen ? `<span class="seen">✓ 見た</span>` : ""}
-    ${o.n ? `<div class="num">${esc(o.n)}</div>` : ""}<h3>${esc(o.t)}</h3>
+    ${o.n ? `<div class="num">${esc(o.n)}</div>` : ""}<h3>${esc(o.t)}</h3>${o.desc ? `<p class="desc">${esc(o.desc)}</p>` : ""}
     ${o.btns.map((b) => btnHtml(b, o.key)).join("")}
     ${o.d ? `<div class="date">${esc(o.d)}</div>` : ""}
     <div class="tools">
