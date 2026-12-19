@@ -267,5 +267,45 @@ document.querySelectorAll("#age button").forEach((b) => b.addEventListener("clic
 document.getElementById("bigBtn").addEventListener("click", () => document.documentElement.classList.toggle("big"));
 render();
 </script>
+<script>
+var GC_SITE = "yuchara-shiryo";
+// ---- 見られた数を数える（GoatCounter） ----
+// ・GC_SITE（作る.js が入れる）が空なら、何も送らない
+// ・ネットに公開したページ（github.io）のときだけ数える。PCの中で開いたときは数えない
+// ・送るのは「どのページ」「どのボタン（どの回・どの種類）」だけ。★や✓の記録は送らない
+var GC = (function () {
+  var site = (typeof GC_SITE === "string" && /^[a-z0-9-]+$/.test(GC_SITE)) ? GC_SITE : "";
+  var on = site && /\.github\.io$/.test(location.hostname);
+  function send(p, t, ev) {
+    if (!on) return;
+    var q = "p=" + encodeURIComponent(p) + "&t=" + encodeURIComponent(t || "") + (ev ? "&e=true" : "") + "&rnd=" + Math.random().toString(36).slice(2);
+    if (!ev && document.referrer && document.referrer.indexOf(location.host) < 0) q += "&r=" + encodeURIComponent(document.referrer.split("?")[0]);
+    try { new Image().src = "https://" + site + ".goatcounter.com/count?" + q; } catch (e) {}
+  }
+  var file = function () { return location.pathname.split("/").pop() || "index.html"; };
+  // ボタンの種類：short=短い動画 long=くわしい動画 pdf=資料 comic=コミック calc=計算 soft=ソフト
+  function kindOf(a) {
+    var h = a.getAttribute("href") || "";
+    if (a.classList.contains("c")) return "comic";
+    if (/^ソフト\//.test(decodeURI(h))) return "soft";
+    if (/\.html$/.test(h)) return "calc";
+    if (a.classList.contains("p")) return "pdf";
+    return /\/shorts\//.test(h) ? "short" : "long";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.btn");
+    if (!a) return;
+    var card = a.closest(".card");
+    var key = card ? card.getAttribute("data-key") : "";
+    var from = card && card.querySelector("a.from");
+    var pg = from ? from.getAttribute("href") : file();
+    var h3 = card && card.querySelector("h3");
+    send("click-" + pg.replace(/\.html$/, "") + "-" + key + "-" + kindOf(a), h3 ? h3.textContent : "", true);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { send("/" + file(), document.title); });
+  else send("/" + file(), document.title);
+  return { send: send };
+})();
+</script>
 </body>
 </html>

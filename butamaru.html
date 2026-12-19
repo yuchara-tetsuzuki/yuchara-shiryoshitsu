@@ -102,6 +102,7 @@ footer{font-size:.8rem;color:#333;border-top:2px solid #cfcfcf;margin-top:30px;p
 </nav>
 
 <script>
+var GC_SITE = "yuchara-shiryo";
 // yuchara資料室：どのページでも使う道具
 // ・★あとで見る／✓見た印（このスマホの中にだけ記録。外には送らない）
 // ・読み上げ（スマホの中の声だけを使う）
@@ -190,6 +191,44 @@ function toggleSize() {
   try { localStorage.setItem("big", big ? "1" : ""); } catch (e) {}
 }
 try { if (localStorage.getItem("big")) document.addEventListener("DOMContentLoaded", toggleSize); } catch (e) {}
+
+// ---- 見られた数を数える（GoatCounter） ----
+// ・GC_SITE（作る.js が入れる）が空なら、何も送らない
+// ・ネットに公開したページ（github.io）のときだけ数える。PCの中で開いたときは数えない
+// ・送るのは「どのページ」「どのボタン（どの回・どの種類）」だけ。★や✓の記録は送らない
+var GC = (function () {
+  var site = (typeof GC_SITE === "string" && /^[a-z0-9-]+$/.test(GC_SITE)) ? GC_SITE : "";
+  var on = site && /\.github\.io$/.test(location.hostname);
+  function send(p, t, ev) {
+    if (!on) return;
+    var q = "p=" + encodeURIComponent(p) + "&t=" + encodeURIComponent(t || "") + (ev ? "&e=true" : "") + "&rnd=" + Math.random().toString(36).slice(2);
+    if (!ev && document.referrer && document.referrer.indexOf(location.host) < 0) q += "&r=" + encodeURIComponent(document.referrer.split("?")[0]);
+    try { new Image().src = "https://" + site + ".goatcounter.com/count?" + q; } catch (e) {}
+  }
+  var file = function () { return location.pathname.split("/").pop() || "index.html"; };
+  // ボタンの種類：short=短い動画 long=くわしい動画 pdf=資料 comic=コミック calc=計算 soft=ソフト
+  function kindOf(a) {
+    var h = a.getAttribute("href") || "";
+    if (a.classList.contains("c")) return "comic";
+    if (/^ソフト\//.test(decodeURI(h))) return "soft";
+    if (/\.html$/.test(h)) return "calc";
+    if (a.classList.contains("p")) return "pdf";
+    return /\/shorts\//.test(h) ? "short" : "long";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.btn");
+    if (!a) return;
+    var card = a.closest(".card");
+    var key = card ? card.getAttribute("data-key") : "";
+    var from = card && card.querySelector("a.from");
+    var pg = from ? from.getAttribute("href") : file();
+    var h3 = card && card.querySelector("h3");
+    send("click-" + pg.replace(/\.html$/, "") + "-" + key + "-" + kindOf(a), h3 ? h3.textContent : "", true);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { send("/" + file(), document.title); });
+  else send("/" + file(), document.title);
+  return { send: send };
+})();
 </script>
 <script>
 const D = {"file":"butamaru.html","name":"ぶたまるのお金","color":"#b0446b","soft":"#fff0f5","tagc":"#ffd3e2","sub":"毎日のお金の「知らないと損」をまとめました","guide":{"img":"絵/butamaru.jpg","alt":"ぶたまる","text":"チャリン！ぶたまるだよ。ちょっとの工夫で、お金はちゃんと残るよ。"},"cats":["ムダをへらす","給料・カード","お金をためる"],"sections":[{"h":"特別編（スライドでじっくり）","items":[{"t":"はじめてのNISAと証券口座","c":"お金をためる","k":"NISA 新NISA つみたて 積立 投資 証券口座","d":"2026年12月時点の情報です","btns":[{"id":"butakyoshitsu000","cls":"v","text":"▶ 動画を見る（約22分）","url":null,"wait":"1月18日 公開"}],"key":"butakyoshitsu000"},{"t":"お金の初心者におすすめの本10冊","c":"お金のきほん","k":"本 読む順番 おすすめ 初心者","d":"2026年12月時点の情報です","btns":[{"id":"butakyoshitsu00","cls":"v","text":"▶ 動画を見る（約18分）","url":null,"wait":"1月18日 公開"}],"key":"butakyoshitsu00"}]},{"h":"ぶたまるの知らないと損・お金の教室（全8回）","special":true,"items":[{"n":"第1回","t":"固定費の見直し","c":"ムダをへらす","k":"固定費、払いすぎてない？｜ぶたまるの知らないと損！ 第1回 #Shorts","btns":[{"id":"buta01","cls":"v","text":"▶ 1分でわかる（短い動画）","url":"https://www.youtube.com/shorts/yPy13oJXeYw","pub":"2026-12-10"},{"id":"butakyoshitsu01","cls":"s","text":"▶ くわしく見る（お金の教室）","url":"https://www.youtube.com/watch?v=QwL6DDVM7TE","pub":"2026-12-10"}],"key":"buta01"},{"n":"第2回","t":"給与明細の見方","c":"給料・カード","k":"給与明細、ちゃんと読んでる？｜ぶたまるの知らないと損！ 第2回 #Shorts","btns":[{"id":"buta02","cls":"v","text":"▶ 1分でわかる（短い動画）","url":"https://www.youtube.com/shorts/EzC3LisTLA8","pub":"2026-12-11"},{"id":"butakyoshitsu02","cls":"s","text":"▶ くわしく見る（お金の教室）","url":"https://www.youtube.com/watch?v=R4t1UOC5VX0","pub":"2026-12-11"}],"key":"buta02"},{"n":"第3回","t":"ポイントの期限","c":"お金をためる","k":"ポイント、ムダにしてない？｜ぶたまるの知らないと損！ 第3回 #Shorts","btns":[{"id":"buta03","cls":"v","text":"▶ 1分でわかる（短い動画）","url":"https://www.youtube.com/shorts/G6JyG9Y736g","pub":"2026-12-11"},{"id":"butakyoshitsu03","cls":"s","text":"▶ くわしく見る（お金の教室）","url":"https://www.youtube.com/watch?v=HVGr6KsalQA","pub":"2026-12-14T03:00:00.000Z"}],"key":"buta03"},{"n":"第4回","t":"リボ払いのしくみ","c":"給料・カード","k":"リボ払い、知らずに使ってない？｜ぶたまるの知らないと損！ 第4回 #Shorts","btns":[{"id":"buta04","cls":"v","text":"▶ 1分でわかる（短い動画）","url":null,"wait":"1月7日 公開"},{"id":"butakyoshitsu04","cls":"s","text":"▶ くわしく見る（お金の教室）","url":null,"wait":"1月8日 公開"}],"key":"buta04"},{"n":"第5回","t":"ATMと振込の手数料","c":"ムダをへらす","k":"ATMの手数料、払ってない？｜ぶたまるの知らないと損！ 第5回 #Shorts","btns":[{"id":"buta05","cls":"v","text":"▶ 1分でわかる（短い動画）","url":null,"wait":"1月11日 公開"},{"id":"butakyoshitsu05","cls":"s","text":"▶ くわしく見る（お金の教室）","url":null,"wait":"1月11日 公開"}],"key":"buta05"},{"n":"第6回","t":"先取り貯金のはじめ方","c":"お金をためる","k":"お金がたまる 先取り貯金｜ぶたまるの知らないと損！ 第6回 #Shorts","btns":[{"id":"buta06","cls":"v","text":"▶ 1分でわかる（短い動画）","url":null,"wait":"1月14日 公開"},{"id":"butakyoshitsu06","cls":"s","text":"▶ くわしく見る（お金の教室）","url":null,"wait":"1月14日 公開"}],"key":"buta06"},{"n":"第7回","t":"休眠預金のきほん","c":"お金をためる","k":"眠ってる口座 ない？｜ぶたまるの知らないと損！ 第7回 #Shorts","btns":[{"id":"buta07","cls":"v","text":"▶ 1分でわかる（短い動画）","url":null,"wait":"1月17日 公開"},{"id":"butakyoshitsu07","cls":"s","text":"▶ くわしく見る（お金の教室）","url":null,"wait":"1月17日 公開"}],"key":"buta07"},{"n":"第8回","t":"NISA、はじめる前に知っておきたい3つ","c":"お金のきほん","k":"NISA、はじめる前に知っておきたい3つ｜ぶたまるの知らないと損！ 第8回 #Shorts","btns":[{"id":"buta08","cls":"v","text":"▶ 1分でわかる（短い動画）","url":null,"wait":"1月19日 公開"},{"id":"butakyoshitsu08","cls":"s","text":"▶ くわしく見る（お金の教室）","url":null,"wait":"近日公開"}],"key":"buta08"}]}],"made":"2026年12月19日"};
