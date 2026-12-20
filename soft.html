@@ -69,6 +69,12 @@ footer{font-size:.8rem;color:#333;border-top:2px solid #cfcfcf;margin-top:30px;p
 .dock a{flex:1;max-width:270px;text-align:center;text-decoration:none;font-size:1rem;font-weight:bold;padding:12px 6px;border-radius:12px}
 .dock .home2{background:var(--main);color:#fff}
 .dock .up{background:#fff;color:var(--main);border:3px solid var(--main)}
+/* チャンネル登録のおねがい（全ページの下） */
+.subbox{margin-top:30px;padding:18px 14px;border-radius:16px;background:#fff1f0;border:3px solid #c4302b;text-align:center}
+.subbtn{display:block;text-decoration:none;background:#c4302b;color:#fff;font-size:1.3rem;font-weight:bold;
+        padding:18px 8px;border-radius:14px;box-shadow:0 4px 0 #8f1f1b}
+.subbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1f1b}
+.subnote{margin:10px 0 0;font-size:.95rem;color:#333}
 </style>
 <style>:root{--main:#6b4f1d;--soft:#fbf5e9;--tagc:#f1dfb8}</style>
 </head>
@@ -95,6 +101,7 @@ footer{font-size:.8rem;color:#333;border-top:2px solid #cfcfcf;margin-top:30px;p
   <a class="top" href="kotoba.html">📖 むずかしい言葉の辞典</a>
   <a class="top" href="一覧表.html">🖨 紙の一覧表（QRコードつき）</a>
 
+  <div class="subbox"><a class="subbtn" href="https://www.youtube.com/channel/UCNGyiMGFoJ6-j90mBrg30iQ?sub_confirmation=1" target="_blank" rel="noopener">🔔 チャンネル登録してね</a><p class="subnote">損しない情報を、見のがさないように</p></div>
   <footer id="foot"></footer>
 </div>
 <nav class="dock" aria-label="いつもの移動ボタン">
@@ -226,13 +233,18 @@ var GC = (function () {
     var h3 = card && card.querySelector("h3");
     send("click-" + pg.replace(/\.html$/, "") + "-" + key + "-" + kindOf(a), h3 ? h3.textContent : "", true);
   }, true);
+  // チャンネル登録ボタンが押された数（どのページで押されたかだけ）
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.subbtn");
+    if (a) send("click-subscribe-" + file().replace(/\.html$/, ""), "チャンネル登録ボタン", true);
+  }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { send("/" + file(), document.title); });
   else send("/" + file(), document.title);
   return { send: send };
 })();
 </script>
 <script>
-const D = {"file":"soft.html","name":"ソフト","color":"#6b4f1d","soft":"#fbf5e9","tagc":"#f1dfb8","sub":"動画とセットの、計算などのページをまとめました","guide":{"img":"絵/yuchara.jpg","alt":"yuchara","text":"yucharaだよ！\u003cb>「使ってみる」\u003c/b>を押すと、すぐに計算できるよ。まだのものは、動画といっしょに公開されるよ。"},"cats":["役所のお得ごと"],"sections":[{"h":"ソフト（1こ）","special":true,"items":[{"key":"soft-tedori","t":"手取り計算","desc":"時給・週の時間・年齢を入れると、扶養のままか・社会保険に入るかの判定と、手取りのめやすがわかります。","c":"役所のお得ごと","k":"時給・週の時間・年齢を入れると、扶養のままか・社会保険に入るかの判定と、手取りのめやすがわかります。 扶養のまま？社会保険に入る？（パートの年収の壁2026） 扶養 社会保険 パート 年収の壁 130万円 106万円 週20時間 配偶者控除 家族手当","d":"つながる動画：役所のお得ごと 「扶養のまま？社会保険に入る？（パートの年収の壁2026）」","btns":[{"cls":"p","text":"🧰 使ってみる","url":null,"wait":"近日公開"},{"id":"kyoshitsu000","cls":"v","text":"▶ 動画を見る（約22分）","url":null,"wait":"近日公開"}]}]}],"made":"2026年12月19日"};
+const D = {"file":"soft.html","name":"ソフト","color":"#6b4f1d","soft":"#fbf5e9","tagc":"#f1dfb8","sub":"動画とセットの、計算などのページをまとめました","guide":{"img":"絵/yuchara.jpg","alt":"yuchara","text":"yucharaだよ！\u003cb>「使ってみる」\u003c/b>を押すと、すぐに計算できるよ。まだのものは、動画といっしょに公開されるよ。"},"cats":["役所のお得ごと","AI時短ワザ"],"sections":[{"h":"ソフト（2こ）","special":true,"items":[{"key":"soft-tedori","t":"手取り計算","desc":"時給・週の時間・年齢を入れると、扶養のままか・社会保険に入るかの判定と、手取りのめやすがわかります。","c":"役所のお得ごと","k":"時給・週の時間・年齢を入れると、扶養のままか・社会保険に入るかの判定と、手取りのめやすがわかります。 扶養のまま？社会保険に入る？（パートの年収の壁2026） 扶養 社会保険 パート 年収の壁 130万円 106万円 週20時間 配偶者控除 家族手当","d":"つながる動画：役所のお得ごと 「扶養のまま？社会保険に入る？（パートの年収の壁2026）」","btns":[{"cls":"p","text":"🧰 使ってみる","url":null,"wait":"近日公開"},{"id":"kyoshitsu000","cls":"v","text":"▶ 動画を見る（約22分）","url":null,"wait":"近日公開"}]},{"key":"soft-nenga","t":"年賀状 宛名づくり","desc":"Excelの住所録から、年賀状の宛名面（縦書き）と裏面をまとめて印刷・PDFにできます。パソコン用。ネットにはつながりません。","c":"AI時短ワザ","k":"Excelの住所録から、年賀状の宛名面（縦書き）と裏面をまとめて印刷・PDFにできます。パソコン用。ネットにはつながりません。 年賀状 宛名づくりの使い方 年賀状 宛名 住所録 はがき","d":"つながる動画：AI時短ワザ 「年賀状 宛名づくりの使い方」","btns":[{"cls":"p","text":"🧰 使ってみる","url":null,"wait":"近日公開"},{"id":"howto_nenga","cls":"v","text":"▶ 動画を見る（約4分）","url":null,"wait":"近日公開"}]}]}],"made":"2026年12月20日"};
 const SHOW = 10;              // 長いシリーズは最初に10本だけ出して「のこり〇本を見る」
 let cat = "", word = "", open = {};
 const ITEMS = D.sections.flatMap(s => s.items);
